@@ -1,0 +1,19 @@
+[package]
+name = "chattable"
+version = "0.2.0"
+description = "ChatTable — 把 GPT、DeepSeek、Claude 拉上同一张桌子，开完会出结果。"
+authors = ["ChatTable Contributors"]
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1

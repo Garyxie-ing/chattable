@@ -102,6 +102,15 @@ npm run dev
 
 本项目是纯前端应用，没有自己的服务器，部署的只是静态页面，零服务器成本。
 
+## 桌面版（双击安装）
+
+不想用浏览器？桌面版和网页版是同一个应用，功能完全一样，只是装在本机上运行。
+
+- **下载安装包**：打开仓库的 Releases 页，下载对应系统的安装包——Windows 下 `.msi` 或 `.exe`、macOS 下 `.dmg`、Linux 下 `.deb` 或 `.AppImage`，双击安装即可。
+- **自己从源码跑**：装好 Rust 之后，在仓库目录运行 `npm run tauri:dev`（开发调试）或 `npm run tauri:build`（打包出本机的安装包）。
+- **数据都在本机**：API Key 只存在本机，不经过任何服务器；桌面版和网页版不共用浏览器的 localStorage，换了端要重新填一次 Key。
+- 桌面版在 `desktop` 分支开发，安装包由 `.github/workflows/desktop-release.yml` 在打版本标签（如 `v0.2.0`）时自动构建发布。
+
 ## 同步到 Gitee
 
 仓库里有 `.github/workflows/sync-gitee.yml`：每次推送到 `main` 后自动同步到 Gitee。

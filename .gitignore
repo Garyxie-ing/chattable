@@ -7,3 +7,7 @@ dist
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/

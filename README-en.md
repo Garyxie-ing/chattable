@@ -102,6 +102,15 @@ Turn on “Demo mode (no key needed)” in the top-right corner to try the app w
 
 This is a pure frontend app with no server of its own. Deployment only hosts static files, so there is no server cost.
 
+## Desktop app (double-click installer)
+
+Prefer not to use a browser? The desktop app is the same app as the web version, with identical features — it just runs on your own machine.
+
+- **Download an installer**: open the repository's Releases page and download the installer for your system — `.msi` or `.exe` on Windows, `.dmg` on macOS, `.deb` or `.AppImage` on Linux — then double-click to install.
+- **Run it from source**: after installing Rust, run `npm run tauri:dev` in the repository directory (for development) or `npm run tauri:build` (to package an installer for your machine).
+- **Your data stays local**: API keys are stored only on your machine and never pass through any server. The desktop app does not share the browser's localStorage, so keys need to be entered once again after switching.
+- The desktop app is developed on the `desktop` branch. Installers are built and published automatically by `.github/workflows/desktop-release.yml` when a version tag (such as `v0.2.0`) is created.
+
 ## Sync to Gitee
 
 The workflow `.github/workflows/sync-gitee.yml` syncs the repository to Gitee on every push to `main`.

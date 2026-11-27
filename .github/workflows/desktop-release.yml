@@ -1,0 +1,56 @@
+name: Desktop Release
+
+# 桌面版安装包发布：打一个 v* 标签（如 v0.2.0）或手动触发后，
+# 在 Windows / macOS / Linux 三台 Runner 上分别构建安装包，
+# 上传到同一个 GitHub Release 里，用户下载后双击安装即可。
+# 本地 Linux 虚拟机只能产出 Linux 包，Windows / macOS 包必须靠这里。
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+          - platform: macos-latest
+          - platform: ubuntu-22.04
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux desktop dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libgtk-3-dev libayatana-appindicator3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build desktop app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "ChatTable ${{ github.ref_name }}"
+          releaseBody: |
+            ChatTable 桌面版：把 GPT、DeepSeek、Claude 拉上同一张桌子，开完会出结果。
+            下载对应系统的安装包，双击安装即可使用；API Key 只存在本机，不经过任何服务器。
+            完整说明见仓库 README。
+          releaseDraft: true
+          prerelease: false

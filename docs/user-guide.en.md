@@ -188,6 +188,16 @@ The repository already includes a workflow that syncs to Gitee on every push to 
 3. In your GitHub repository settings, go to Secrets and add `GITEE_TOKEN` (the token) and `GITEE_REPO` (your Gitee repository address).
 4. The next push syncs automatically. The token lives only in Secrets, never in code.
 
+### Desktop app (double-click installer)
+
+Prefer not to use a browser? The desktop app has exactly the same features as the web version:
+
+1. Open the repository's Releases page and download the installer for your system: `.msi` or `.exe` on Windows, `.dmg` on macOS, `.deb` or `.AppImage` on Linux.
+2. Double-click the installer to install it, then open the app. You will need to enter your keys once again the first time (the desktop app does not share the browser's saved keys).
+3. To run it from source instead: after installing Rust, run `npm run tauri:dev` in the repository directory.
+
+API keys are stored only on your machine and never pass through any server, just like the web version.
+
 ## Chapter 9 Frequently asked questions
 
 **Do I have to add a key?**
