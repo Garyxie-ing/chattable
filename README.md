@@ -8,8 +8,7 @@ ChatTable 是一个开源的多 AI 群聊工具：你和多个 AI 坐在同一�
 
 英文版请看 [README-en.md](README-en.md)。使用说明书请看 [docs/user-guide.zh-CN.md](docs/user-guide.zh-CN.md)。
 
-![演示占位](docs/demo-placeholder.png)
-> 上面是演示图占位：第一次发布时，请把真实截图或动图保存为 `docs/demo-placeholder.png` 替换这张占位图。动图建议 30 秒以内，展示一次“发一句话，三个 AI 同时回答”的过程。
+![ChatTable 对比模式中，一条提问收到三条演示回复](docs/demo-placeholder.png)
 
 ## 30 秒看懂
 
