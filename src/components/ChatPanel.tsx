@@ -148,6 +148,9 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
           {t.chatSend}
         </button>
       </div>
+      {text.length > 0 && (
+        <p className="muted small">{t.chatCharCount.replace('{count}', String(Array.from(text).length))}</p>
+      )}
       <p className="muted small">{t.chatPlaceholderMention}</p>
     </section>
   )
