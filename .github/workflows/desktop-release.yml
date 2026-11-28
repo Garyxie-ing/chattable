@@ -10,6 +10,12 @@ on:
       - "v*"
   workflow_dispatch:
 
+# tauri-action 最后一步要建 draft Release，需要写权限；
+# 不声明时默认 GITHUB_TOKEN 只有读权限，会报
+# "Resource not accessible by integration"。
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
@@ -36,7 +42,10 @@ jobs:
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libgtk-3-dev libayatana-appindicator3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf libgtk-3-dev libayatana-appindicator3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev
+          # 注意：不要同时装 libappindicator3-dev，它和 libayatana-appindicator3-dev 冲突，
+          # 会导致 apt 报 "Unable to correct problems, you have held broken packages"（exit 100）。
+          # Tauri v2 用 libayatana-appindicator3-dev 即可。
 
       - name: Install frontend dependencies
         run: npm ci
