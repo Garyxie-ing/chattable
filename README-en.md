@@ -8,8 +8,7 @@ ChatTable is an open-source multi-AI group chat tool: you and several AIs sit at
 
 For the Chinese version, see [README.md](README.md). For the full user manual, see [docs/user-guide.en.md](docs/user-guide.en.md).
 
-![Demo placeholder](docs/demo-placeholder.png)
-> This is a demo image placeholder. For the first release, replace it with a real screenshot or GIF saved as `docs/demo-placeholder.png`. Keep the GIF under 30 seconds, showing one message getting simultaneous replies from three AIs.
+![ChatTable in Compare mode, with three demo replies to one message](docs/demo-placeholder.png)
 
 ## In 30 seconds
 
