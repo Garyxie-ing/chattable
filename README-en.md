@@ -4,6 +4,8 @@
 
 ChatTable is an open-source multi-AI group chat tool: you and several AIs sit at the same table, talk to each other, debate, vote, and leave with a written conclusion.
 
+**Try it online (no install, no API key): https://garyxie-ing.github.io/chattable/** — turn on demo mode and play right away.
+
 For the Chinese version, see [README.md](README.md). For the full user manual, see [docs/user-guide.en.md](docs/user-guide.en.md).
 
 ![Demo placeholder](docs/demo-placeholder.png)

@@ -4,6 +4,8 @@
 
 ChatTable 是一个开源的多 AI 群聊工具：你和多个 AI 坐在同一张桌子上聊天，它们会互相接话、会辩论、会投票，会后自动出一份结论。
 
+**在线试用（不用安装、不用 Key）：https://garyxie-ing.github.io/chattable/** —— 打开演示模式就能直接玩。
+
 英文版请看 [README-en.md](README-en.md)。使用说明书请看 [docs/user-guide.zh-CN.md](docs/user-guide.zh-CN.md)。
 
 ![演示占位](docs/demo-placeholder.png)
