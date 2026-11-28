@@ -64,6 +64,8 @@ export interface Translation {
   chatEmptyBody: string
   chatYou: string
   chatThinking: string
+  chatCopy: string
+  chatCopied: string
   chatDemoLabel: string
   chatSilent: string
   chatChairSummary: string
