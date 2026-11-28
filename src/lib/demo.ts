@@ -10,12 +10,18 @@ const zhTemplates = [
   '（演示）{name}来接一句：这件事可以拆成三步，先做最关键的那一步，剩下的边做边调整。',
   '（演示）按我的人设，我会先挑一个最值得较真的点：{snippet}——这里值得多想一步。',
   '（演示）{name}的建议是：别急着下结论，把已知条件列出来，再看缺什么。',
+  '（演示）{name}想先问一个问题：关于“{snippet}”，你最想达到的结果是什么？目标清楚了，路径自然会收窄。',
+  '（演示）我是{name}。“{snippet}”这个点我会先做个小实验验证，再决定要不要投入更多时间。',
+  '（演示）{name}的看法：先找出这件事里最容易出错的一环，把它兜住，其他部分就好办了。',
 ]
 const enTemplates = [
   '(Demo) This is {name}. On “{snippet}”: start with the core problem, then act. Want me to go deeper?',
   '(Demo) {name} here: split it into three steps, do the most important one first, and adjust as you go.',
   '(Demo) In character, I would press on one point first: {snippet} — that part deserves a second look.',
   '(Demo) {name} suggests: do not rush to a verdict. List what is known first, then see what is missing.',
+  '(Demo) {name} would ask one question first: on “{snippet}”, what result do you most want? Once the goal is clear, the path narrows by itself.',
+  '(Demo) This is {name}. For “{snippet}”, I would run a small experiment first, then decide whether it deserves more time.',
+  '(Demo) {name}\'s view: find the step most likely to go wrong, cover it first, and the rest gets easier.',
 ]
 
 function hash(text: string): number {
