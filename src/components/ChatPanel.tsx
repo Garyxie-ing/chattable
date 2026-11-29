@@ -137,7 +137,7 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
             setShowMentions(e.target.value.includes('@'))
           }}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || !e.shiftKey)) {
               e.preventDefault()
               submit()
             }
