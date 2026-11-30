@@ -125,6 +125,15 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 - Add a role: add two role files (one English, one Chinese)
 - Add a provider: add one preset line
 - Add a meeting mode: follow the debate mode implementation
+## Roadmap
+
+What is next (each item is tracked as an issue — claim one by commenting on it first, so no work is duplicated):
+
+- Smoother chatting: role-library search, message timestamps, message delete, retry on failed AI replies
+- More ways to play: new meeting modes, role packs, pluggable providers
+- Desktop app: packaged with Tauri, see the `desktop` branch
+
+Have a new direction in mind? Open an issue to discuss it.
 
 ## FAQ
 
