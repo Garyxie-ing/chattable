@@ -137,7 +137,7 @@ The “Demo mode (no key needed)” switch in the top-right corner lets you use 
 
 ## Chapter 7 The role library and custom roles
 
-Below the seats on the left is the “Role library”, with 13 ready-made roles: Blunt Programmer, Rational Analyst, Devil’s Advocate, Warm Mentor, Product Manager, Witty Joker, Translator, Code Reviewer, Debate Opponent, Storyteller, Finance Steward, Learning Coach, and Data Analyst.
+Below the seats on the left is the “Role library”, with 14 ready-made roles: Blunt Programmer, Rational Analyst, Devil’s Advocate, Warm Mentor, Product Manager, Witty Joker, Translator, Code Reviewer, Debate Opponent, Storyteller, Finance Steward, Learning Coach, Data Analyst, and Travel Planner.
 
 Click “Seat this role” on a role to add an AI with that persona to the table. A role that is already seated shows “Seated”.
 
