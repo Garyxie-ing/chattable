@@ -1,5 +1,7 @@
 # ChatTable
 
+![ChatTable — Put AIs at the table. Leave with a result.](docs/social-preview.png)
+
 > **Seat GPT, DeepSeek, and Claude at the same table — and leave the meeting with a result.**
 
 ChatTable is an open-source multi-AI group chat tool: you and several AIs sit at the same table, talk to each other, debate, vote, and leave with a written conclusion.
@@ -75,7 +77,7 @@ Roles are files, not code. Adding a role takes two new files and no code changes
 - `roles/en/your-role.md`
 - `roles/zh/your-role.md`
 
-Copy the format of the existing 14 roles: frontmatter with the name, provider, model, temperature, and willingness, followed by the persona prompt. After your pull request is merged, the role appears in the role library on the next build.
+Copy the format of the existing 15 roles: frontmatter with the name, provider, model, temperature, and willingness, followed by the persona prompt. After your pull request is merged, the role appears in the role library on the next build.
 
 ## Three modes
 
