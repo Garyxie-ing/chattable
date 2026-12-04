@@ -61,6 +61,7 @@ export const enUS: Translation = {
   editorCustomProviderNote: 'Any OpenAI-compatible API works: just fill in the base URL and model ID.',
   chatPlaceholder: 'Type a message — the AIs at the table will chat together…',
   chatPlaceholderMention: 'Type @ to ask a specific AI to answer',
+  chatCharCount: '{count} characters',
   chatSend: 'Send',
   chatEmptyTitle: 'The table is set',
   chatEmptyBody: 'Try sending a message: ask a question, paste some code, or ask them to debate a topic.',
