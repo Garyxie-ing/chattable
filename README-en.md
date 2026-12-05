@@ -8,7 +8,7 @@ ChatTable is an open-source multi-AI group chat tool: you and several AIs sit at
 
 **Try it online (no install, no API key): https://garyxie-ing.github.io/chattable/** — turn on demo mode and play right away.
 
-[![Up For Grabs](https://img.shields.io/badge/Up%20For%20Grabs-good%20first%20issues-brightgreen)](https://up-for-grabs.net/) [![OSSDrop](https://img.shields.io/badge/OSSDrop-listed-blue)](https://ossdrop.com) Want to contribute? Start with a [good first issue](https://github.com/Garyxie-ing/chattable/labels/good%20first%20issue) — see [CONTRIBUTING.md](CONTRIBUTING.md).
+[![Up For Grabs](https://img.shields.io/badge/Up%20For%20Grabs-good%20first%20issues-brightgreen)](https://up-for-grabs.net/) [![OSSDrop](https://img.shields.io/badge/OSSDrop-listed-blue)](https://ossdrop.com) [![chattable on otra.city](https://otra.city/badge/chattable.svg)](https://otra.city/s/chattable) Want to contribute? Start with a [good first issue](https://github.com/Garyxie-ing/chattable/labels/good%20first%20issue) — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 For the Chinese version, see [README.md](README.md). For the full user manual, see [docs/user-guide.en.md](docs/user-guide.en.md).
 
@@ -77,7 +77,7 @@ Roles are files, not code. Adding a role takes two new files and no code changes
 - `roles/en/your-role.md`
 - `roles/zh/your-role.md`
 
-Copy the format of the existing 16 roles: frontmatter with the name, provider, model, temperature, and willingness, followed by the persona prompt. After your pull request is merged, the role appears in the role library on the next build.
+Copy the format of the existing 17 roles: frontmatter with the name, provider, model, temperature, and willingness, followed by the persona prompt. After your pull request is merged, the role appears in the role library on the next build.
 
 ## Three modes
 

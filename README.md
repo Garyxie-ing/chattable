@@ -8,7 +8,7 @@ ChatTable 是一个开源的多 AI 群聊工具：你和多个 AI 坐在同一�
 
 **在线试用（不用安装、不用 Key）：https://garyxie-ing.github.io/chattable/** —— 打开演示模式就能直接玩。
 
-[![Up For Grabs](https://img.shields.io/badge/Up%20For%20Grabs-good%20first%20issues-brightgreen)](https://up-for-grabs.net/) [![OSSDrop](https://img.shields.io/badge/OSSDrop-listed-blue)](https://ossdrop.com) 想参与贡献？从 [good first issue](https://github.com/Garyxie-ing/chattable/labels/good%20first%20issue) 开始，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+[![Up For Grabs](https://img.shields.io/badge/Up%20For%20Grabs-good%20first%20issues-brightgreen)](https://up-for-grabs.net/) [![OSSDrop](https://img.shields.io/badge/OSSDrop-listed-blue)](https://ossdrop.com) [![chattable on otra.city](https://otra.city/badge/chattable.svg)](https://otra.city/s/chattable) 想参与贡献？从 [good first issue](https://github.com/Garyxie-ing/chattable/labels/good%20first%20issue) 开始，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 英文版请看 [README-en.md](README-en.md)。使用说明书请看 [docs/user-guide.zh-CN.md](docs/user-guide.zh-CN.md)。
 
@@ -77,7 +77,7 @@ npm run dev
 - `roles/zh/你的角色.md`
 - `roles/en/你的角色.md`
 
-文件格式照着现有的 16 个角色抄就行：开头写名字、服务商、模型、温度、说话意愿，正文写人设提示词。提交后，下次构建时角色库里就会出现它。
+文件格式照着现有的 17 个角色抄就行：开头写名字、服务商、模型、温度、说话意愿，正文写人设提示词。提交后，下次构建时角色库里就会出现它。
 
 ## 三种模式
 
