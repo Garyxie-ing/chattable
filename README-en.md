@@ -77,7 +77,7 @@ Roles are files, not code. Adding a role takes two new files and no code changes
 - `roles/en/your-role.md`
 - `roles/zh/your-role.md`
 
-Copy the format of the existing 18 roles: frontmatter with the name, provider, model, temperature, and willingness, followed by the persona prompt. After your pull request is merged, the role appears in the role library on the next build.
+Copy the format of the existing 19 roles: frontmatter with the name, provider, model, temperature, and willingness, followed by the persona prompt. After your pull request is merged, the role appears in the role library on the next build.
 
 ## Three modes
 
