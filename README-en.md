@@ -8,7 +8,7 @@ ChatTable is an open-source multi-AI group chat tool: you and several AIs sit at
 
 **Try it online (no install, no API key): https://garyxie-ing.github.io/chattable/** — turn on demo mode and play right away.
 
-[![Up For Grabs](https://img.shields.io/badge/Up%20For%20Grabs-good%20first%20issues-brightgreen)](https://up-for-grabs.net/) [![OSSDrop](https://img.shields.io/badge/OSSDrop-listed-blue)](https://ossdrop.com) [![chattable on otra.city](https://otra.city/badge/chattable.svg)](https://otra.city/s/chattable) Want to contribute? Start with a [good first issue](https://github.com/Garyxie-ing/chattable/labels/good%20first%20issue) — see [CONTRIBUTING.md](CONTRIBUTING.md).
+[![Up For Grabs](https://img.shields.io/badge/Up%20For%20Grabs-good%20first%20issues-brightgreen)](https://up-for-grabs.net/) [![OSSDrop](https://img.shields.io/badge/OSSDrop-listed-blue)](https://ossdrop.com) Want to contribute? Start with a [good first issue](https://github.com/Garyxie-ing/chattable/labels/good%20first%20issue) — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 For the Chinese version, see [README.md](README.md). For the full user manual, see [docs/user-guide.en.md](docs/user-guide.en.md).
 
