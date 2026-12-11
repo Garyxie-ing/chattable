@@ -61,6 +61,7 @@ export const zhCN: Translation = {
   chatPlaceholder: '输入消息，桌上的 AI 会一起聊……',
   chatPlaceholderMention: '输入 @ 可以点名某位 AI 回答',
   chatSend: '发送',
+  chatExport: '导出对话',
   chatEmptyTitle: '桌子已经摆好了',
   chatEmptyBody: '发一句话试试：可以问一个问题、丢一段代码、或者让它们辩论一个话题。',
   chatYou: '你',
