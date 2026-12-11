@@ -110,8 +110,8 @@ export default function App() {
     return `${history}\n${userLabel}：${userText}`
   }
 
-  async function replyFromSeat(seat: Seat, userText: string, round: number): Promise<void> {
-    const msgId = newId('msg')
+  async function replyFromSeat(seat: Seat, userText: string, round: number, existingMsgId?: string): Promise<void> {
+    const msgId = existingMsgId ?? newId('msg')
     const placeholder: ChatMessage = {
       id: msgId,
       role: 'seat',
@@ -123,8 +123,15 @@ export default function App() {
       content: '',
       timestamp: Date.now(),
       streaming: true,
+      error: undefined,
+      tokensIn: undefined,
+      tokensOut: undefined,
+      cost: undefined,
     }
-    setMessages((prev) => [...prev, placeholder])
+    setMessages((prev) => {
+      const exists = prev.some((m) => m.id === msgId)
+      return exists ? prev.map((m) => (m.id === msgId ? { ...m, ...placeholder } : m)) : [...prev, placeholder]
+    })
     const tokensIn = estimateTokens(transcriptFor(userText))
 
     try {
@@ -150,7 +157,7 @@ export default function App() {
       const cost = costFor(seat.model, tokensIn, tokensOut)
       setMessages((prev) =>
         prev.map((m) =>
-          m.id === msgId ? { ...m, content, streaming: false, tokensIn, tokensOut, cost } : m,
+          m.id === msgId ? { ...m, content, streaming: false, tokensIn, tokensOut, cost, error: undefined } : m,
         ),
       )
     } catch (err) {
@@ -162,6 +169,43 @@ export default function App() {
             : m,
         ),
       )
+    }
+  }
+
+  async function retrySeatMessage(messageId: string) {
+    const msgIndex = messages.findIndex((m) => m.id === messageId)
+    if (msgIndex < 0) return
+    const msg = messages[msgIndex]
+    if (msg.role !== 'seat' || !msg.error || msg.streaming) return
+    const priorUser = [...messages.slice(0, msgIndex)].reverse().find((m) => m.role === 'user')
+    if (!priorUser) return
+    const seat = msg.seatId ? seats.find((s) => s.id === msg.seatId) : undefined
+    const fallbackSeat: Seat | undefined = seat ?? (msg.seatId
+      ? {
+          id: msg.seatId,
+          name: msg.seatName ?? 'AI',
+          emoji: msg.seatEmoji ?? '🤖',
+          color: msg.seatColor ?? '#888',
+          providerId: 'custom',
+          providerLabel: 'Custom',
+          baseURL: '',
+          model: msg.model ?? '',
+          apiKey: '',
+          systemPrompt: '',
+          temperature: 0.7,
+          topP: 0.9,
+          enabled: true,
+          muted: false,
+          willingness: 50,
+          keywords: [],
+        }
+      : undefined)
+    if (!fallbackSeat) return
+    setSending(true)
+    try {
+      await replyFromSeat(fallbackSeat, priorUser.content, 0, messageId)
+    } finally {
+      setSending(false)
     }
   }
 
@@ -309,6 +353,7 @@ export default function App() {
           mode={mode}
           onModeChange={setMode}
           onSend={send}
+          onRetry={retrySeatMessage}
           sending={sending}
           todayCost={todayCost}
           todayTokens={todayTokens}

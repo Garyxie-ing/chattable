@@ -71,6 +71,7 @@ export const zhCN: Translation = {
   chatErrorNoSeat: '桌上没有可发言的 AI：请先添加座位，或取消禁言。',
   chatErrorNoKey: '座位没有填密钥。请在座位编辑器里填密钥，或打开演示模式。',
   chatErrorCallFailed: '调用失败',
+  chatRetry: '重试',
   costTitle: '费用',
   costToday: '今天累计',
   costEstimateNote: '费用为估算值，不是账单。中文约 1 字 1 个 token、英文约 4 字符 1 个 token；以服务商实际返回为准。',

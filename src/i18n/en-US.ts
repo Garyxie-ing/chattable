@@ -72,6 +72,7 @@ export const enUS: Translation = {
   chatErrorNoSeat: 'No AI at the table can speak right now. Add a seat first, or unmute one.',
   chatErrorNoKey: 'A seat has no API key. Add a key in the seat editor, or turn on demo mode.',
   chatErrorCallFailed: 'Request failed',
+  chatRetry: 'Retry',
   costTitle: 'Cost',
   costToday: 'Today’s total',
   costEstimateNote: 'Costs are estimates, not bills. Roughly 1 token per Chinese character and 1 token per 4 English characters; the provider’s actual usage wins when available.',
