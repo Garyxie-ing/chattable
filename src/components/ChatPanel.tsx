@@ -22,6 +22,7 @@ const MODES: ChatMode[] = ['free', 'compare', 'debate']
 export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, sending, todayCost, todayTokens }: Props) {
   const [text, setText] = useState('')
   const [showMentions, setShowMentions] = useState(false)
+  const [copiedId, setCopiedId] = useState<string | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -34,6 +35,20 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
     onSend(value)
     setText('')
     setShowMentions(false)
+  }
+
+  function copyMessage(id: string, content: string) {
+    try {
+      navigator.clipboard.writeText(content).then(
+        () => {
+          setCopiedId(id)
+          setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 1500)
+        },
+        () => {},
+      )
+    } catch {
+      // clipboard not available: ignore
+    }
   }
 
   function insertMention(seat: Seat) {
@@ -101,6 +116,11 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
                   {m.streaming && <span className="muted small">{t.chatThinking}</span>}
                 </div>
                 <p className="msg-body">{m.content || t.chatThinking}</p>
+                {!m.streaming && m.content && (
+                  <button className="btn" onClick={() => copyMessage(m.id, m.content)}>
+                    {copiedId === m.id ? t.chatCopied : t.chatCopy}
+                  </button>
+                )}
                 {(m.tokensOut !== undefined || m.cost !== undefined) && (
                   <p className="muted small">
                     {t.costPerMessage}: {m.tokensOut ?? 0} {t.costTokens} · {formatCost(m.cost ?? 0)}
