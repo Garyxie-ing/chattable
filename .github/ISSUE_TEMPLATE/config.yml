@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide / 贡献指南
+    url: https://github.com/Garyxie-ing/chattable/blob/main/CONTRIBUTING.md
+    about: Easiest ways to contribute — add a role, a provider, or a mode. / 最容易上手的贡献方式。
+  - name: Good first issues / 新手任务
+    url: https://github.com/Garyxie-ing/chattable/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
+    about: Pick a starter task and comment to claim it. / 挑一个任务，评论认领即可。
