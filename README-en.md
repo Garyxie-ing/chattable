@@ -35,7 +35,7 @@ Click Fork in the top-right corner to fork this repository to your own account.
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Garyxie-ing/chattable)
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Garyxie-ing/chattable)
 
-> The repository address in the buttons above is an example: replace `le/chattable` with your own fork (your username / repository name). Cloudflare Pages has no official one-click button. In the Cloudflare dashboard, choose “Connect to Git”, import your fork, set the build command to `npm run build` and the output directory to `dist`.
+> The buttons above clone this repository into your own Vercel / Netlify account — no address to change. To deploy your fork instead, import your fork in Vercel / Netlify. Cloudflare Pages has no official one-click button. In the Cloudflare dashboard, choose “Connect to Git”, import your fork, set the build command to `npm run build` and the output directory to `dist`.
 
 **Step 3: Run locally (or just play locally)**
 

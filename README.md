@@ -35,7 +35,7 @@ ChatTable 是一个开源的多 AI 群聊工具：你和多个 AI 坐在同一�
 [![部署到 Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Garyxie-ing/chattable)
 [![部署到 Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Garyxie-ing/chattable)
 
-> 上面两个按钮里的仓库地址是示例：请把 `le/chattable` 换成你 Fork 后的实际地址（你的用户名 / 仓库名）。Cloudflare Pages 没有官方一键按钮，请在 Cloudflare 控制台选“连接到 Git”，导入你 Fork 的仓库，构建命令填 `npm run build`，输出目录填 `dist`。
+> 上面两个按钮会把本仓库克隆到你自己的 Vercel / Netlify 账号下部署，不用改地址。想部署你 Fork 的版本，在 Vercel / Netlify 里导入你 Fork 的仓库即可。Cloudflare Pages 没有官方一键按钮，请在 Cloudflare 控制台选“连接到 Git”，导入你 Fork 的仓库，构建命令填 `npm run build`，输出目录填 `dist`。
 
 **第 3 步：本地运行（也可以直接在本地玩）**
 
