@@ -66,6 +66,8 @@ export const enUS: Translation = {
   chatEmptyBody: 'Try sending a message: ask a question, paste some code, or ask them to debate a topic.',
   chatYou: 'You',
   chatThinking: 'Thinking…',
+  chatCopy: 'Copy',
+  chatCopied: 'Copied',
   chatDemoLabel: 'Demo reply',
   chatSilent: 'Stayed silent this time',
   chatChairSummary: 'Chair summary',

@@ -65,6 +65,8 @@ export const zhCN: Translation = {
   chatEmptyBody: '发一句话试试：可以问一个问题、丢一段代码、或者让它们辩论一个话题。',
   chatYou: '你',
   chatThinking: '正在思考……',
+  chatCopy: '复制',
+  chatCopied: '已复制',
   chatDemoLabel: '演示回复',
   chatSilent: '这次没有接话',
   chatChairSummary: '主席汇总',
