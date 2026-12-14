@@ -59,6 +59,7 @@ export interface Translation {
   editorCustomProviderNote: string
   chatPlaceholder: string
   chatPlaceholderMention: string
+  chatCharCount: string
   chatSend: string
   chatEmptyTitle: string
   chatEmptyBody: string
