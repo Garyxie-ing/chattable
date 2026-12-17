@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use ChatTable, please cite it as below."
+title: "ChatTable — Multi-AI Group Chat Roundtable"
+abstract: >-
+  ChatTable puts GPT, DeepSeek, Claude and other OpenAI-compatible models
+  at one table: customizable seats, personas and speaking styles, meeting
+  modes with minutes and votes, a no-key demo mode, and cost display.
+  Web-first, bilingual (zh-CN / en-US), MIT licensed.
+type: software
+authors:
+  - alias: Garyxie-ing
+repository-code: "https://github.com/Garyxie-ing/chattable"
+url: "https://garyxie-ing.github.io/chattable/"
+license: MIT
+keywords:
+  - multi-ai
+  - group-chat
+  - llm
+  - roundtable
+  - multi-agent
+  - self-hosted
