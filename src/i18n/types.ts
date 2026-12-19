@@ -70,6 +70,7 @@ export interface Translation {
   chatErrorNoSeat: string
   chatErrorNoKey: string
   chatErrorCallFailed: string
+  chatRetry: string
   costTitle: string
   costToday: string
   costEstimateNote: string
