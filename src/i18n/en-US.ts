@@ -37,6 +37,8 @@ export const enUS: Translation = {
   rolesHint: 'Click a role to seat an AI with that persona. To contribute a new role, just add one role file.',
   rolesLoad: 'Seat this role',
   rolesLoaded: 'Seated',
+  rolesSearchPlaceholder: 'Search by name / model / provider',
+  rolesNoMatch: 'No matching roles',
   editorTitleAdd: 'Add a custom AI',
   editorTitleEdit: 'Edit seat',
   editorName: 'Name',
