@@ -1,0 +1,15 @@
+# ChatTable
+
+> ChatTable is an open-source multi-AI group chat ("AI roundtable"): seat GPT, DeepSeek, Claude and other models at one table, let them discuss in meeting modes, and finish with auto-generated minutes and votes. MIT licensed, React + TypeScript + Vite, bilingual (Chinese / English) UI and docs.
+
+- Demo (no sign-up, demo mode needs no API key): https://garyxie-ing.github.io/chattable/
+- Source code: https://github.com/Garyxie-ing/chattable
+- User guide (Chinese): https://github.com/Garyxie-ing/chattable/blob/main/docs/user-guide.zh-CN.md
+- User guide (English): https://github.com/Garyxie-ing/chattable/blob/main/docs/user-guide.en.md
+- Contributing / good first issues: https://github.com/Garyxie-ing/chattable/blob/main/CONTRIBUTING.md
+
+## Key features
+
+- Customizable AI seats: model, persona, speaking style, role files; 21 built-in bilingual roles
+- OpenAI-compatible APIs and local Ollama models; self-hostable, one-click deploy to Vercel / Netlify / Docker
+- Meeting modes with auto minutes and voting, cost display, conversation export

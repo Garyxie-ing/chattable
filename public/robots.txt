@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://garyxie-ing.github.io/chattable/sitemap.xml
