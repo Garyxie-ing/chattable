@@ -62,6 +62,7 @@ export const enUS: Translation = {
   chatPlaceholder: 'Type a message — the AIs at the table will chat together…',
   chatPlaceholderMention: 'Type @ to ask a specific AI to answer',
   chatSend: 'Send',
+  chatExport: 'Export chat',
   chatEmptyTitle: 'The table is set',
   chatEmptyBody: 'Try sending a message: ask a question, paste some code, or ask them to debate a topic.',
   chatYou: 'You',
