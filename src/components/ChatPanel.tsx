@@ -10,6 +10,7 @@ interface Props {
   mode: ChatMode
   onModeChange: (mode: ChatMode) => void
   onSend: (text: string) => void
+  onRetry: (messageId: string) => void
   sending: boolean
   todayCost: number
   todayTokens: number
@@ -19,7 +20,7 @@ const MODES: ChatMode[] = ['free', 'compare', 'debate']
 
 // 中央聊天区：你 + 桌上的 AI 在同一个框里聊。
 // @人名可以点名；每条 AI 回复下面显示估算 token 和费用。
-export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, sending, todayCost, todayTokens }: Props) {
+export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, onRetry, sending, todayCost, todayTokens }: Props) {
   const [text, setText] = useState('')
   const [showMentions, setShowMentions] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
@@ -108,6 +109,11 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
                   </p>
                 )}
                 {m.error && !m.tokensOut && <p className="error-text">{m.error}</p>}
+                {m.error && !m.streaming && (
+                  <button className="btn" onClick={() => onRetry(m.id)} disabled={sending}>
+                    {t.chatRetry}
+                  </button>
+                )}
               </>
             ) : (
               <p className="msg-body system-msg">{m.content}</p>
