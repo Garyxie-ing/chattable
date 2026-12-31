@@ -110,7 +110,7 @@ export default function App() {
     return `${history}\n${userLabel}：${userText}`
   }
 
-  async function replyFromSeat(seat: Seat, userText: string, round: number): Promise<void> {
+  async function replyFromSeat(seat: Seat, userText: string, round: number): Promise<string> {
     const msgId = newId('msg')
     const placeholder: ChatMessage = {
       id: msgId,
@@ -153,6 +153,7 @@ export default function App() {
           m.id === msgId ? { ...m, content, streaming: false, tokensIn, tokensOut, cost } : m,
         ),
       )
+      return content
     } catch (err) {
       const message = err instanceof Error ? err.message : t.chatErrorCallFailed
       setMessages((prev) =>
@@ -162,6 +163,7 @@ export default function App() {
             : m,
         ),
       )
+      return ''
     }
   }
 
@@ -183,7 +185,7 @@ export default function App() {
     setSending(true)
     try {
       // 并行回复：桌上的 AI 同时说话
-      await Promise.all(speakers.map((s, i) => replyFromSeat(s, userText, i)))
+      const replies = await Promise.all(speakers.map((s, i) => replyFromSeat(s, userText, i)))
       // 辩论模式：最后由第一位发言者做主席汇总
       if (mode === 'debate' && speakers.length > 1) {
         const chair = speakers[0]
@@ -205,10 +207,17 @@ export default function App() {
         ])
         if (!demoMode) {
           try {
-            const history = messages
-              .slice(-12)
-              .map((m) => `${m.seatName ?? (lang === 'zh-CN' ? '用户' : 'User')}：${m.content}`)
-              .join('\n')
+            // messages 还没包含本轮的问题与回复，手动拼上，避免主席汇总漏掉刚辩论的一轮
+            const userLabel = lang === 'zh-CN' ? '用户' : 'User'
+            const history = [
+              ...messages
+                .slice(-12)
+                .map((m) => `${m.seatName ?? userLabel}：${m.content}`),
+              `${userLabel}：${userText}`,
+              ...speakers
+                .map((s, i) => (replies[i] ? `${s.name}：${replies[i]}` : ''))
+                .filter(Boolean),
+            ].join('\n')
             const result = await chatCompletions({
               seat: chair,
               messages: seatToSystemMessages(
