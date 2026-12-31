@@ -36,6 +36,8 @@ export const zhCN: Translation = {
   rolesHint: '点一个角色，就会按它的人设在桌上加一个座位。想贡献新角色？加一个角色文件就行。',
   rolesLoad: '请上桌',
   rolesLoaded: '已请上桌',
+  rolesSearchPlaceholder: '搜索角色名 / 模型 / 服务商',
+  rolesNoMatch: '没有匹配的角色',
   editorTitleAdd: '加一个自定义 AI',
   editorTitleEdit: '编辑座位',
   editorName: '名字',

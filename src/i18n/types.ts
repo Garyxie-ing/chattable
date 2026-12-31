@@ -35,6 +35,8 @@ export interface Translation {
   rolesHint: string
   rolesLoad: string
   rolesLoaded: string
+  rolesSearchPlaceholder: string
+  rolesNoMatch: string
   editorTitleAdd: string
   editorTitleEdit: string
   editorName: string
