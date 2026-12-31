@@ -112,6 +112,7 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
             ) : (
               <p className="msg-body system-msg">{m.content}</p>
             )}
+            {m.role !== 'system' && <MessageTime timestamp={m.timestamp} />}
           </article>
         ))}
       </div>
@@ -151,4 +152,14 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
       <p className="muted small">{t.chatPlaceholderMention}</p>
     </section>
   )
+}
+
+function MessageTime({ timestamp }: Pick<ChatMessage, 'timestamp'>) {
+  if (!Number.isFinite(timestamp)) return null
+  const date = new Date(timestamp)
+  if (Number.isNaN(date.getTime())) return null
+
+  const hours = String(date.getHours()).padStart(2, '0')
+  const minutes = String(date.getMinutes()).padStart(2, '0')
+  return <time className="muted small" dateTime={date.toISOString()}>{hours}:{minutes}</time>
 }
