@@ -15,6 +15,28 @@ interface Props {
   todayTokens: number
 }
 
+function exportMessagesAsMarkdown(messages: ChatMessage[], t: Translation): void {
+  const lines: string[] = ['# ChatTable', '']
+  for (const m of messages) {
+    if (m.role === 'user') {
+      lines.push(`## ${t.chatYou}`, '', m.content, '')
+    } else if (m.role === 'seat') {
+      const name = m.seatName ?? 'AI'
+      lines.push(`## ${name}`, '', m.content, '')
+    } else {
+      lines.push(`## System`, '', m.content, '')
+    }
+  }
+  const date = new Date().toISOString().slice(0, 10)
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `chattable-${date}.md`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 const MODES: ChatMode[] = ['free', 'compare', 'debate']
 
 // 中央聊天区：你 + 桌上的 AI 在同一个框里聊。
@@ -63,6 +85,9 @@ export function ChatPanel({ t, messages, seats, mode, onModeChange, onSend, send
           ))}
         </div>
         <span className="muted small">{t[modeDescKey[mode]]}</span>
+        <button className="btn" onClick={() => exportMessagesAsMarkdown(messages, t)} disabled={messages.length === 0}>
+          {t.chatExport}
+        </button>
       </div>
 
       <div className="cost-bar">

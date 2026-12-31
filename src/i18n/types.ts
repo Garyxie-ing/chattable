@@ -60,6 +60,7 @@ export interface Translation {
   chatPlaceholder: string
   chatPlaceholderMention: string
   chatSend: string
+  chatExport: string
   chatEmptyTitle: string
   chatEmptyBody: string
   chatYou: string
